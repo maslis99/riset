@@ -12,66 +12,59 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
 <style>
   :root{
-    --bg:#fef08a; --bg2:#fde047; --bg-soft:#fef9c3;
-    --surface:#ffffff; --surface-2:#fffbeb; --surface-3:#fef9c3;
-    --ink:#1c1917; --ink-2:#44403c; --muted:#78716c;
-    --line:#e7e5e4; --line-strong:#d6d3d1; --yellow-line:#facc15;
-    --brand:#854d0e; --brand-dark:#713f12; --brand-soft:#fef9c3; --brand-btn:#eab308;
-    --green:#15803d; --green-dark:#14532d; --green-soft:#dcfce7;
+    --bg:#ffd60a; --bg2:#ffe45e; --bg-soft:#fff8d6;
+    --surface:#ffffff; --surface-2:#fffbe6; --surface-3:#fef3c7;
+    --ink:#111111; --ink-2:#3f3f46; --muted:#71717a;
+    --line:#e7e5e4; --line-strong:#a8a29e; --yellow-line:#111111;
+    --brand:#059669; --brand-dark:#065f46; --brand-soft:#fef9c3; --brand-btn:#ffd60a;
+    --black:#111111; --card-border:#111111;
+    --green:#059669; --green-dark:#065f46; --green-soft:#d1fae5;
     --red:#dc2626; --red-dark:#991b1b; --red-soft:#fef2f2; --red-line:#fca5a5;
-    --amber:#92400e; --amber-bg:#fffbeb; --amber-line:#fcd34d;
-    --teal:#0e7490; --teal-bg:#ecfeff; --teal-line:#67e8f9;
-    --shadow:0 10px 30px rgba(113,63,18,.14);
-    --radius:20px;
+    --amber:#c2410c; --amber-bg:#fff7ed; --amber-line:#fdba74;
+    --teal:#6d28d9; --teal-bg:#f5f3ff; --teal-line:#c4b5fd;
+    --shadow:7px 7px 0 rgba(17,17,17,.9);
+    --radius:18px;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#422006; --bg2:#713f12; --bg-soft:#292524;
-      --surface:#1c1917; --surface-2:#292524; --surface-3:#44403c;
-      --ink:#fef9c3; --ink-2:#e7e5e4; --muted:#a8a29e;
-      --line:#44403c; --line-strong:#57534e; --yellow-line:#a16207;
-      --brand:#facc15; --brand-dark:#fde047; --brand-soft:#422006; --brand-btn:#eab308;
-      --green:#4ade80; --green-dark:#86efac; --green-soft:#052e16;
+      --bg:#131313; --bg2:#1d1a05; --bg-soft:#131313;
+      --surface:#1f1f23; --surface-2:#27272a; --surface-3:#3f3f46;
+      --ink:#fafaf9; --ink-2:#e4e4e7; --muted:#a1a1aa;
+      --line:#3f3f46; --line-strong:#52525b; --yellow-line:#ffd60a;
+      --brand:#34d399; --brand-dark:#6ee7b7; --brand-soft:#27272a; --brand-btn:#ffd60a;
+      --black:#ffd60a; --card-border:#ffd60a;
+      --green:#34d399; --green-dark:#6ee7b7; --green-soft:#052e22;
       --red:#f87171; --red-dark:#fca5a5; --red-soft:#2b1113; --red-line:#7f1d1d;
-      --amber:#fbbf24; --amber-bg:#271d08; --amber-line:#92600a;
-      --teal:#22d3ee; --teal-bg:#0a2530; --teal-line:#155e75;
-      --shadow:0 10px 30px rgba(0,0,0,.4);
+      --amber:#fb923c; --amber-bg:#2b1503; --amber-line:#9a3412;
+      --teal:#a78bfa; --teal-bg:#1e1038; --teal-line:#5b21b6;
+      --shadow:7px 7px 0 rgba(0,0,0,.55);
     }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     margin:0; font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 320px,var(--bg-soft) 720px,var(--bg-soft) 100%);
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 260px,var(--bg-soft) 560px,var(--bg-soft) 100%);
     color:var(--ink); line-height:1.55;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   button,select,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 18px 56px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px 48px}
 
-  .hero{padding:38px 0 26px}
-  .hero-badge{
-    display:inline-flex;align-items:center;gap:8px;background:var(--surface);
-    border:1px solid var(--yellow-line);border-radius:999px;padding:7px 14px;
-    font-size:.82rem;font-weight:700;color:var(--brand-dark);
-  }
-  .hero-badge .gem{width:16px;height:16px;flex:none}
-  .hero h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:16px 0 12px;max-width:18ch}
-  .hero h1 em{font-style:normal;color:var(--brand-dark);background:var(--surface);padding:0 .18em;border-radius:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-  @media (prefers-color-scheme: dark){.hero h1 em{background:transparent;color:var(--brand)}}
-  .hero p{font-size:clamp(1rem,2.4vw,1.13rem);color:var(--ink-2);max-width:64ch;margin:0}
-  .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-  .hero-stats span{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:.88rem;font-weight:600;color:var(--ink-2)}
-  .hero-stats b{color:var(--ink)}
+  .hero{padding:30px 0 18px;text-align:center}
+  .hero h1{font-size:clamp(2rem,5.4vw,3.2rem);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
+  .hero h1 em{font-style:normal;background:var(--black);color:var(--brand-btn);padding:0 .18em;border-radius:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  @media (prefers-color-scheme: dark){.hero h1 em{background:var(--brand-btn);color:#111111}}
+  .hero p{font-size:clamp(1rem,2.4vw,1.1rem);color:var(--ink-2);max-width:52ch;margin:0 auto;font-weight:600}
 
   .workspace{display:grid;grid-template-columns:1.02fr .98fr;gap:20px;align-items:start;margin-top:8px}
   @media (max-width:920px){.workspace{grid-template-columns:1fr}}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .card{background:var(--surface);border:2px solid var(--card-border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
   .card h2{font-size:1.22rem;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
   .card .sub{color:var(--muted);font-size:.92rem;margin:0 0 18px}
   .step-label{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.98rem;margin:22px 0 12px}
   .step-label:first-of-type{margin-top:4px}
-  .step-num{width:28px;height:28px;flex:none;border-radius:9px;background:var(--brand-btn);color:#422006;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:800;border:1px solid var(--yellow-line)}
+  .step-num{width:28px;height:28px;flex:none;border-radius:9px;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:800;border:2px solid var(--card-border)}
 
   .field{margin-bottom:14px}
   .field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
@@ -85,18 +78,15 @@
   .input-wrap .unit{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:.82rem;font-weight:700;color:var(--muted);pointer-events:none}
   .examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 16px}
   .examples span{font-size:.82rem;color:var(--muted);font-weight:600}
-  .chip{border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-2);border-radius:999px;padding:8px 14px;font:inherit;font-size:.83rem;font-weight:700;cursor:pointer;min-height:38px}
-  .chip:hover{border-color:var(--brand-btn);color:var(--brand-dark)}
-  .btn-analyze{width:100%;border:1px solid var(--yellow-line);border-radius:14px;background:var(--brand-btn);color:#422006;font:inherit;font-size:1.06rem;font-weight:800;padding:15px 18px;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px}
-  .btn-analyze:hover{background:#facc15}
+  .chip{border:1.5px solid var(--card-border);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.83rem;font-weight:700;cursor:pointer;min-height:38px}
+  .chip:hover{background:var(--brand-btn);color:#111111}
+  .btn-analyze{width:100%;border:2px solid var(--card-border);border-radius:14px;background:#111111;color:var(--brand-btn);font:inherit;font-size:1.06rem;font-weight:800;padding:15px 18px;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px}
+  @media (prefers-color-scheme: dark){.btn-analyze{background:var(--brand-btn);color:#111111}}
+  .btn-analyze:hover{filter:brightness(1.25)}
   .btn-reset{width:100%;margin-top:10px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:12px;font:inherit;font-size:.9rem;font-weight:700;padding:10px;cursor:pointer;min-height:44px}
   .btn-reset:hover{color:var(--ink);border-color:var(--line-strong)}
   .form-error{display:none;background:var(--red-soft);border:1px solid var(--red-line);color:var(--red-dark);border-radius:12px;padding:12px 14px;font-size:.9rem;font-weight:600;margin-bottom:14px}
   .form-error.show{display:block}
-  .manual-note{display:flex;gap:10px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--yellow-line);border-radius:12px;padding:11px 13px;font-size:.86rem;color:var(--ink-2);margin-bottom:6px;line-height:1.45}
-  .manual-note svg{width:20px;height:20px;flex:none;color:var(--brand);margin-top:1px}
-  .manual-note b{color:var(--ink)}
-
   .result-card{position:sticky;top:16px}
   @media (max-width:920px){.result-card{position:static}}
   .empty-state{text-align:center;padding:34px 12px 26px;color:var(--muted)}
@@ -153,7 +143,8 @@
   .bd-bar{height:10px;border-radius:99px;background:var(--surface-3);overflow:hidden}
   .bd-fill{height:100%;border-radius:99px;background:var(--brand-btn);transition:width .7s ease}
   .bd-fill.low{background:var(--red)}
-  .bd-fill.mid{background:#d97706}
+  .bd-fill.mid{background:#ea580c}
+  .bd-note{font-size:.85rem;color:var(--muted);margin:5px 0 0}
   .analysis-block{margin-top:20px}
   .analysis-block ul{margin:0;padding:0;list-style:none}
   .analysis-block li{padding:9px 0 9px 30px;position:relative;font-size:.94rem;color:var(--ink-2);border-bottom:1px dashed var(--line)}
@@ -173,9 +164,9 @@
   .btn-clear:hover{border-color:var(--red);color:var(--red)}
   .history-empty{background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--radius);padding:26px;text-align:center;color:var(--muted);font-size:.94rem}
   .history-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
-  .h-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-  .h-top{height:64px;background:var(--bg2);display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--yellow-line)}
-  .h-top .initial{width:38px;height:38px;border-radius:10px;background:var(--surface);border:1px solid var(--yellow-line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:var(--brand-dark)}
+  .h-card{background:var(--surface);border:2px solid var(--card-border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .h-top{height:64px;background:var(--brand-btn);display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:2px solid var(--card-border)}
+  .h-top .initial{width:38px;height:38px;border-radius:10px;background:#111111;border:1px solid #111111;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:var(--brand-btn)}
   .h-score{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:800;font-size:.9rem}
   .h-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
   .h-name{font-weight:800;font-size:1rem;line-height:1.3}
@@ -188,17 +179,7 @@
   .h-actions .view{border-color:var(--yellow-line);color:var(--brand-dark);background:var(--brand-soft)}
   .h-actions button:hover{filter:brightness(.98)}
 
-  .guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-  .guide-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
-  .guide-item .w{font-size:1.7rem;font-weight:800;color:var(--brand-dark)}
-  .guide-item h3{margin:4px 0 6px;font-size:1rem}
-  .guide-item p{margin:0;font-size:.88rem;color:var(--muted)}
-  .verdict-table{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
-  .vt-item{border-radius:16px;padding:16px 18px;border:1.5px solid;display:flex;gap:12px;align-items:flex-start;background:var(--surface)}
-  .vt-item svg{width:26px;height:26px;flex:none;margin-top:2px}
-  .vt-item b{font-size:1.02rem;display:block}
-  .vt-item span{font-size:.86rem;opacity:.85}
-  footer{margin-top:40px;text-align:center;color:var(--ink-2);font-size:.85rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+  footer{margin-top:36px;text-align:center;color:var(--ink-2);font-size:.85rem;background:var(--surface);border:2px solid var(--card-border);border-radius:14px;padding:14px}
   @media (prefers-reduced-motion: reduce){*{transition:none !important;scroll-behavior:auto !important}}
 </style>
 </head>
@@ -206,35 +187,18 @@
 <div class="wrap">
 
   <header class="hero">
-    <span class="hero-badge">
-      <svg class="gem" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9l3-6Z" fill="#eab308" opacity=".35"/><path d="M6 3h12l3 6-9 12L3 9l3-6Z" stroke="#854d0e" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 9h18M9.5 3 8 9l4 12M14.5 3 16 9l-4 12" stroke="#854d0e" stroke-width="1.4" stroke-linejoin="round"/></svg>
-      TikTok Shop Affiliate — Entri Manual
-    </span>
     <h1>Riset Produk <em>Green Safir</em></h1>
-    <p>Cek dulu sebelum promosi — sekarang cukup <strong>ketik manual</strong>, tanpa upload foto dan tanpa screenshot. Isi nama produk, jumlah pesanan, jumlah kreator, CTR, dan masuk keranjang, lalu dapatkan skor kelayakan dan putusan jelas: produk ini laku dibuat afiliat, atau sebaiknya dilewati. Punya data iklan <strong>GMV Max</strong>? Isi juga secara manual di bagian bawah — GMV, ROI, biaya iklan, dan pesanan dari iklannya ikut dianalisa.</p>
-    <div class="hero-stats">
-      <span><b>4 data</b> utama dianalisa</span>
-      <span>Skor transparan <b>0–100</b></span>
-      <span>Putusan: <b>Gas / Coba / Pikir / Skip</b></span>
-      <span>Plus analisa <b>GMV Max</b> manual</span>
-    </div>
+    <p>Ketik datanya, dapatkan skor 0–100 dan putusan: gas promosi atau skip.</p>
   </header>
 
   <div class="workspace">
     <section class="card" aria-label="Form riset produk">
       <h2>Mulai Riset Produk</h2>
-      <p class="sub">Semua data diisi manual dengan mengetik — lihat angkanya di Pusat Afiliasi TikTok, Kalodata, FastMoss, atau tools riset lainnya, lalu salin ke sini.</p>
-
-      <div class="manual-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>
-        <span><b>Entri manual saja.</b> Versi ini tidak ada menu upload foto / screenshot lagi, jadi tidak ada gambar yang terpotong. Ketik angkanya langsung — format “2,5 rb” / “1,2 jt” juga bisa dipakai.</span>
-      </div>
 
       <div class="step-label"><span class="step-num">1</span> Nama &amp; data produk</div>
       <div class="field">
         <label for="fName">Nama produk</label>
         <input type="text" id="fName" placeholder="Contoh: Serum pencerah 20ml…" autocomplete="off" />
-        <p class="hint">Ketik nama produk persis seperti di TikTok Shop supaya gampang dikenali di riwayat.</p>
       </div>
       <div class="grid-2">
         <div class="field">
@@ -243,7 +207,6 @@
             <input type="text" id="fOrders" inputmode="decimal" placeholder="Contoh: 2500 atau 2,5 rb" autocomplete="off" />
             <span class="unit">pesanan</span>
           </div>
-          <p class="hint">Total pesanan produk ini yang terlihat di halaman produk / tools riset.</p>
         </div>
         <div class="field">
           <label for="fCreators">Jumlah kreator promosi</label>
@@ -251,7 +214,6 @@
             <input type="text" id="fCreators" inputmode="decimal" placeholder="Contoh: 320" autocomplete="off" />
             <span class="unit">kreator</span>
           </div>
-          <p class="hint">Berapa kreator yang sudah mempromosikan produk ini.</p>
         </div>
         <div class="field">
           <label for="fCtr">CTR (rasio klik produk)</label>
@@ -259,7 +221,6 @@
             <input type="text" id="fCtr" inputmode="decimal" placeholder="Contoh: 2,5" autocomplete="off" />
             <span class="unit">%</span>
           </div>
-          <p class="hint">Persentase orang yang klik produk setelah melihatnya.</p>
         </div>
         <div class="field">
           <label for="fCart">Masuk keranjang</label>
@@ -267,20 +228,17 @@
             <input type="text" id="fCart" inputmode="decimal" placeholder="Contoh: 1800 atau 1,8 rb" autocomplete="off" />
             <span class="unit">kali</span>
           </div>
-          <p class="hint">Berapa kali produk dimasukkan ke keranjang.</p>
         </div>
       </div>
 
       <div class="step-label"><span class="step-num">2</span> Data GMV Max <span class="opt" style="font-weight:500;color:var(--muted);font-size:.82rem">(opsional — isi manual)</span></div>
-      <p class="sub" style="margin:-4px 0 14px">Isi bagian ini hanya kalau kamu menjalankan iklan GMV Max. Ketik angkanya dari dashboard iklanmu.</p>
-      <div class="grid-2">
+            <div class="grid-2">
         <div class="field">
           <label for="fGmv">GMV dari iklan</label>
           <div class="input-wrap">
             <input type="text" id="fGmv" inputmode="decimal" placeholder="Contoh: 8400000" autocomplete="off" />
             <span class="unit">Rp</span>
           </div>
-          <p class="hint">Total penjualan (GMV) yang dihasilkan iklan GMV Max.</p>
         </div>
         <div class="field">
           <label for="fRoi">ROI iklan</label>
@@ -288,7 +246,6 @@
             <input type="text" id="fRoi" inputmode="decimal" placeholder="Contoh: 2,5" autocomplete="off" />
             <span class="unit">x</span>
           </div>
-          <p class="hint">ROI / ROAS di dashboard GMV Max. Kalau kosong, dihitung otomatis dari GMV ÷ biaya iklan.</p>
         </div>
         <div class="field">
           <label for="fCost">Biaya iklan</label>
@@ -296,7 +253,6 @@
             <input type="text" id="fCost" inputmode="decimal" placeholder="Contoh: 2600000" autocomplete="off" />
             <span class="unit">Rp</span>
           </div>
-          <p class="hint">Total biaya / pengeluaran iklan GMV Max pada periode yang sama.</p>
         </div>
         <div class="field">
           <label for="fGmvOrders">Pesanan dari iklan</label>
@@ -304,7 +260,6 @@
             <input type="text" id="fGmvOrders" inputmode="decimal" placeholder="Contoh: 310" autocomplete="off" />
             <span class="unit">pesanan</span>
           </div>
-          <p class="hint">Jumlah pesanan / konversi yang dihasilkan iklan GMV Max.</p>
         </div>
       </div>
 
@@ -328,7 +283,7 @@
       <div class="empty-state" id="emptyState">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke-linecap="round"/></svg>
         <span class="t1">Hasil analisa muncul di sini</span>
-        Isi nama produk dan 4 angkanya secara manual di form sebelah, lalu tekan Analisa. Kamu akan dapat skor 0–100, putusan promosi, plus alasan dan strategi kontennya. Kalau data GMV Max diisi, hasil iklannya ikut dianalisa di sini.
+        Isi form di sebelah, lalu tekan Analisa.
       </div>
 
       <div class="result-body" id="resultBody">
@@ -339,7 +294,7 @@
           <div class="score-ring" aria-label="Skor kelayakan produk">
             <svg viewBox="0 0 120 120">
               <circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="11"/>
-              <circle class="fill" id="scoreFill" cx="60" cy="60" r="52" fill="none" stroke-width="11" stroke-linecap="round" stroke="#854d0e" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+              <circle class="fill" id="scoreFill" cx="60" cy="60" r="52" fill="none" stroke-width="11" stroke-linecap="round" stroke="#059669" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
             </svg>
             <div class="score-num"><b id="scoreNum">0</b><span>dari 100</span></div>
           </div>
@@ -371,7 +326,6 @@
 
         <div class="gmv-panel" id="gmvSection" style="display:none">
           <h3>Analisa GMV Max</h3>
-          <p class="gmv-sub">Hasil iklan GMV Max dari angka yang kamu ketik — dinilai dari ROI, besar GMV, pesanan iklan, dan biaya per pesanan.</p>
           <span class="verdict-badge" id="gmvBadge"></span>
           <p class="verdict-desc" id="gmvDesc"></p>
           <div class="gmv-metrics">
@@ -408,36 +362,14 @@
     <div class="section-head">
       <div>
         <h2>Riwayat Analisa</h2>
-        <p>Produk yang sudah kamu riset di sesi ini — bandingkan skornya sebelum memutuskan.</p>
       </div>
       <button type="button" class="btn-clear" id="btnClearHistory" style="display:none">Hapus semua riwayat</button>
     </div>
-    <div class="history-empty" id="historyEmpty">Belum ada produk yang dianalisa. Hasil riset pertamamu akan tampil di sini.</div>
+    <div class="history-empty" id="historyEmpty">Belum ada produk yang dianalisa.</div>
     <div class="history-grid" id="historyGrid"></div>
   </section>
 
-  <section class="section" aria-label="Cara skor dihitung">
-    <div class="section-head">
-      <div>
-        <h2>Cara Skor Dihitung</h2>
-        <p>Tidak ada angka sulap — skor 0–100 adalah gabungan 4 faktor ini:</p>
-      </div>
-    </div>
-    <div class="guide-grid">
-      <div class="guide-item"><div class="w">30%</div><h3>Permintaan pasar</h3><p>Dari jumlah pesanan terjual. Makin banyak pesanan, makin terbukti produknya memang dicari pembeli — bukan sekadar ramai ditonton.</p></div>
-      <div class="guide-item"><div class="w">25%</div><h3>Peluang vs kreator</h3><p>Rasio pesanan dibanding jumlah kreator. Pesanan tinggi tapi kreatornya masih sedikit artinya pasar belum jenuh — peluangmu lebih besar.</p></div>
-      <div class="guide-item"><div class="w">25%</div><h3>Daya tarik (CTR)</h3><p>Persentase penonton yang klik produk. CTR tinggi berarti foto, harga, dan judul produknya menarik — kontenmu lebih gampang dapat klik.</p></div>
-      <div class="guide-item"><div class="w">20%</div><h3>Niat beli (keranjang)</h3><p>Jumlah masuk keranjang dibanding pesanan. Keranjang yang ramai menunjukkan banyak calon pembeli yang tinggal didorong sedikit lagi untuk checkout.</p></div>
-    </div>
-    <div class="verdict-table">
-      <div class="vt-item v-gas"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.7 2.3c.3-.3.8-.1.9.3.4 2.3 1.4 3.9 2.6 5.4 1.3 1.7 2.8 3.4 2.8 6a7 7 0 1 1-14 0c0-1.9.8-3.4 1.8-4.9.2-.3.7-.3.9.1.4.7.9 1.3 1.6 1.7-.2-2.3.7-5.4 3.4-7.6Z"/></svg><div><b>GAS PROMOSI — skor 75–100</b><span>Permintaan kuat dan peluang masih terbuka. Prioritaskan produk ini, buat konten sekarang.</span></div></div>
-      <div class="vt-item v-layak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><div><b>LAYAK DICOBA — skor 55–74</b><span>Dasarnya bagus. Tes dengan beberapa video dulu, naikkan kalau responnya positif.</span></div></div>
-      <div class="vt-item v-pikir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3.5 22 20H2L12 3.5Z" stroke-linejoin="round"/><path d="M12 10v4.2" stroke-linecap="round"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg><div><b>PIKIR DULU — skor 35–54</b><span>Sinyalnya campur aduk. Jangan jadikan produk utama; pantau atau tes kecil saja.</span></div></div>
-      <div class="vt-item v-skip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8.2 2.8h7.6l5.4 5.4v7.6l-5.4 5.4H8.2L2.8 15.8V8.2L8.2 2.8Z" stroke-linejoin="round"/><path d="M12 7.5V13" stroke-linecap="round"/><circle cx="12" cy="16.6" r=".5" fill="currentColor"/></svg><div><b>SKIP DULU — skor 0–34</b><span>Data lemah: permintaan kecil, CTR rendah, atau pasar sudah jenuh. Lewati, cari produk lain.</span></div></div>
-    </div>
-  </section>
-
-  <footer>Riset Produk Green Safir — alat bantu riset afiliator TikTok Shop dengan entri manual. Skor adalah panduan dari data, bukan jaminan penjualan.</footer>
+  <footer>Riset Produk Green Safir — skor adalah panduan dari data, bukan jaminan penjualan.</footer>
 </div>
 
 <script>
@@ -530,7 +462,7 @@
     var total = roiScore + gmvScore + ordScore + effScore;
     var v;
     if(total >= 75) v = { key:"gas", label:"SCALE UP GMV MAX", cls:"v-gas", color:"#15803d", desc:"Iklan GMV Max ini sehat dan menguntungkan. Naikkan budget bertahap (10–20% per langkah) sambil pantau ROI-nya tetap di atas 2x." };
-    else if(total >= 55) v = { key:"layak", label:"TAHAN & OPTIMASI", cls:"v-layak", color:"#0e7490", desc:"Performa GMV Max cukup sehat. Pertahankan budget, optimasi video dan target ROI, lalu scale up kalau ROI stabil 2–3 hari." };
+    else if(total >= 55) v = { key:"layak", label:"TAHAN & OPTIMASI", cls:"v-layak", color:"#6d28d9", desc:"Performa GMV Max cukup sehat. Pertahankan budget, optimasi video dan target ROI, lalu scale up kalau ROI stabil 2–3 hari." };
     else if(total >= 35) v = { key:"pikir", label:"OPTIMASI DULU", cls:"v-pikir", color:"#d97706", desc:"Hasil GMV Max masih pas-pasan. Jangan tambah budget dulu — perbaiki video, harga, dan target ROI, lalu evaluasi ulang." };
     else v = { key:"skip", label:"STOP IKLAN DULU", cls:"v-skip", color:"#dc2626", desc:"Performa GMV Max lemah atau rugi. Hentikan dulu iklannya sebelum budget habis, perbaiki produk/kontennya, baru tes ulang dengan budget kecil." };
     var notes = [];
@@ -618,7 +550,7 @@
   }
   function verdictFor(total){
     if(total >= 75) return { key:"gas", label:"GAS PROMOSI", cls:"v-gas", color:"#15803d", desc:"Produk ini laku dan peluangnya masih terbuka. Jadikan prioritas — buat konten sekarang selagi momentumnya ada." };
-    if(total >= 55) return { key:"layak", label:"LAYAK DICOBA", cls:"v-layak", color:"#0e7490", desc:"Dasarnya bagus dan layak dites. Mulai dengan beberapa video, lalu naikkan porsi kalau responnya positif." };
+    if(total >= 55) return { key:"layak", label:"LAYAK DICOBA", cls:"v-layak", color:"#6d28d9", desc:"Dasarnya bagus dan layak dites. Mulai dengan beberapa video, lalu naikkan porsi kalau responnya positif." };
     if(total >= 35) return { key:"pikir", label:"PIKIR DULU", cls:"v-pikir", color:"#d97706", desc:"Sinyalnya campur aduk — ada yang bagus, ada yang lemah. Jangan jadikan produk utama; tes kecil saja atau pantau dulu." };
     return { key:"skip", label:"SKIP DULU", cls:"v-skip", color:"#dc2626", desc:"Datanya lemah untuk afiliat saat ini. Mempromosikannya kemungkinan besar buang waktu dan tenaga." };
   }
