@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Riset Produk Green Safir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<style>
+  :root{
+    --bg:#fef08a; --bg2:#fde047; --bg-soft:#fef9c3;
+    --surface:#ffffff; --surface-2:#fffbeb; --surface-3:#fef9c3;
+    --ink:#1c1917; --ink-2:#44403c; --muted:#78716c;
+    --line:#e7e5e4; --line-strong:#d6d3d1; --yellow-line:#facc15;
+    --brand:#854d0e; --brand-dark:#713f12; --brand-soft:#fef9c3; --brand-btn:#eab308;
+    --green:#15803d; --green-dark:#14532d; --green-soft:#dcfce7;
+    --red:#dc2626; --red-dark:#991b1b; --red-soft:#fef2f2; --red-line:#fca5a5;
+    --amber:#92400e; --amber-bg:#fffbeb; --amber-line:#fcd34d;
+    --teal:#0e7490; --teal-bg:#ecfeff; --teal-line:#67e8f9;
+    --shadow:0 10px 30px rgba(113,63,18,.14);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#422006; --bg2:#713f12; --bg-soft:#292524;
+      --surface:#1c1917; --surface-2:#292524; --surface-3:#44403c;
+      --ink:#fef9c3; --ink-2:#e7e5e4; --muted:#a8a29e;
+      --line:#44403c; --line-strong:#57534e; --yellow-line:#a16207;
+      --brand:#facc15; --brand-dark:#fde047; --brand-soft:#422006; --brand-btn:#eab308;
+      --green:#4ade80; --green-dark:#86efac; --green-soft:#052e16;
+      --red:#f87171; --red-dark:#fca5a5; --red-soft:#2b1113; --red-line:#7f1d1d;
+      --amber:#fbbf24; --amber-bg:#271d08; --amber-line:#92600a;
+      --teal:#22d3ee; --teal-bg:#0a2530; --teal-line:#155e75;
+      --shadow:0 10px 30px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 320px,var(--bg-soft) 720px,var(--bg-soft) 100%);
+    color:var(--ink); line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,select,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 18px 56px}
+
+  .hero{padding:38px 0 26px}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;background:var(--surface);
+    border:1px solid var(--yellow-line);border-radius:999px;padding:7px 14px;
+    font-size:.82rem;font-weight:700;color:var(--brand-dark);
+  }
+  .hero-badge .gem{width:16px;height:16px;flex:none}
+  .hero h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:16px 0 12px;max-width:18ch}
+  .hero h1 em{font-style:normal;color:var(--brand-dark);background:var(--surface);padding:0 .18em;border-radius:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  @media (prefers-color-scheme: dark){.hero h1 em{background:transparent;color:var(--brand)}}
+  .hero p{font-size:clamp(1rem,2.4vw,1.13rem);color:var(--ink-2);max-width:64ch;margin:0}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .hero-stats span{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:.88rem;font-weight:600;color:var(--ink-2)}
+  .hero-stats b{color:var(--ink)}
+
+  .workspace{display:grid;grid-template-columns:1.02fr .98fr;gap:20px;align-items:start;margin-top:8px}
+  @media (max-width:920px){.workspace{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .card h2{font-size:1.22rem;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+  .card .sub{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+  .step-label{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.98rem;margin:22px 0 12px}
+  .step-label:first-of-type{margin-top:4px}
+  .step-num{width:28px;height:28px;flex:none;border-radius:9px;background:var(--brand-btn);color:#422006;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:800;border:1px solid var(--yellow-line)}
+
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+  .field label .opt{font-weight:500;color:var(--muted);font-size:.8rem}
+  .field input,.field select{width:100%;border:1.5px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;padding:11px 14px;min-height:48px}
+  .field input:focus,.field select:focus{outline:3px solid var(--brand-soft);border-color:var(--brand-btn)}
+  .field .hint{font-size:.78rem;color:var(--muted);margin-top:5px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media (max-width:520px){.grid-2{grid-template-columns:1fr}}
+  .input-wrap{position:relative}
+  .input-wrap .unit{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:.82rem;font-weight:700;color:var(--muted);pointer-events:none}
+  .examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 16px}
+  .examples span{font-size:.82rem;color:var(--muted);font-weight:600}
+  .chip{border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-2);border-radius:999px;padding:8px 14px;font:inherit;font-size:.83rem;font-weight:700;cursor:pointer;min-height:38px}
+  .chip:hover{border-color:var(--brand-btn);color:var(--brand-dark)}
+  .btn-analyze{width:100%;border:1px solid var(--yellow-line);border-radius:14px;background:var(--brand-btn);color:#422006;font:inherit;font-size:1.06rem;font-weight:800;padding:15px 18px;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px}
+  .btn-analyze:hover{background:#facc15}
+  .btn-reset{width:100%;margin-top:10px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:12px;font:inherit;font-size:.9rem;font-weight:700;padding:10px;cursor:pointer;min-height:44px}
+  .btn-reset:hover{color:var(--ink);border-color:var(--line-strong)}
+  .form-error{display:none;background:var(--red-soft);border:1px solid var(--red-line);color:var(--red-dark);border-radius:12px;padding:12px 14px;font-size:.9rem;font-weight:600;margin-bottom:14px}
+  .form-error.show{display:block}
+  .manual-note{display:flex;gap:10px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--yellow-line);border-radius:12px;padding:11px 13px;font-size:.86rem;color:var(--ink-2);margin-bottom:6px;line-height:1.45}
+  .manual-note svg{width:20px;height:20px;flex:none;color:var(--brand);margin-top:1px}
+  .manual-note b{color:var(--ink)}
+
+  .result-card{position:sticky;top:16px}
+  @media (max-width:920px){.result-card{position:static}}
+  .empty-state{text-align:center;padding:34px 12px 26px;color:var(--muted)}
+  .empty-state svg{width:74px;height:74px;color:var(--line-strong);margin-bottom:10px}
+  .empty-state .t1{font-weight:800;color:var(--ink);font-size:1.05rem;display:block;margin-bottom:4px}
+  .result-body{display:none}
+  .result-body.show{display:block}
+  .gmv-panel{margin-top:22px;border:1.5px solid var(--teal-line);background:var(--teal-bg);border-radius:16px;padding:18px}
+  .gmv-panel h3{font-size:1.05rem;font-weight:800;margin:0 0 4px}
+  .gmv-panel .gmv-sub{font-size:.86rem;color:var(--ink-2);margin:0 0 14px}
+  .gmv-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
+  @media (max-width:520px){.gmv-metrics{grid-template-columns:repeat(2,1fr)}}
+  .gmv-metrics .metric{background:var(--surface)}
+  .gmv-notes{margin:12px 0 0;padding:0;list-style:none}
+  .gmv-notes li{padding:8px 0 8px 30px;position:relative;font-size:.93rem;color:var(--ink-2);border-bottom:1px dashed var(--line)}
+  .gmv-notes li:last-child{border-bottom:none}
+  .gmv-notes li svg{position:absolute;left:0;top:10px;width:19px;height:19px;color:var(--teal)}
+  .score-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .score-ring{position:relative;width:128px;height:128px;flex:none}
+  .score-ring svg{width:128px;height:128px;transform:rotate(-90deg)}
+  .score-ring .track{stroke:var(--surface-3)}
+  .score-ring .fill{transition:stroke-dashoffset .8s ease}
+  .score-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .score-num b{font-size:2.1rem;line-height:1;font-weight:800}
+  .score-num span{font-size:.72rem;font-weight:700;color:var(--muted)}
+  .verdict-wrap{flex:1;min-width:210px}
+  .verdict-badge{display:inline-flex;align-items:center;gap:10px;border-radius:14px;padding:12px 18px;font-size:1.28rem;font-weight:800;letter-spacing:.01em;border:1.5px solid}
+  .verdict-badge svg{width:26px;height:26px;flex:none}
+  .v-gas{background:var(--green-soft);color:var(--green-dark);border-color:var(--green)}
+  @media (prefers-color-scheme: dark){.v-gas{color:var(--green)}}
+  .v-layak{background:var(--teal-bg);color:var(--teal);border-color:var(--teal-line)}
+  .v-pikir{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+  .v-skip{background:var(--red-soft);color:var(--red);border-color:var(--red)}
+  .verdict-desc{margin:10px 0 0;color:var(--ink-2);font-size:.95rem}
+  .result-name{font-size:1.3rem;font-weight:800;margin:0 0 2px;letter-spacing:-.01em}
+  .result-meta{color:var(--muted);font-size:.83rem;margin:0 0 16px}
+  .stop-banner{display:none;align-items:center;gap:14px;background:var(--red);color:#fff;border-radius:14px;padding:15px 18px;margin:18px 0 4px}
+  .stop-banner.show{display:flex}
+  .stop-banner svg{width:42px;height:42px;flex:none}
+  .stop-banner b{font-size:1.04rem;display:block;line-height:1.3}
+  .stop-banner span{font-size:.88rem;opacity:.92}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 6px}
+  @media (max-width:520px){.metrics{grid-template-columns:repeat(2,1fr)}}
+  .metric{background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:12px 13px}
+  .metric b{font-size:1.12rem;display:block;line-height:1.2}
+  .metric span{font-size:.76rem;color:var(--muted);font-weight:600}
+  .breakdown{margin-top:18px}
+  .breakdown h3,.analysis-block h3{font-size:1rem;font-weight:800;margin:0 0 12px}
+  .bd-row{margin-bottom:14px}
+  .bd-head{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;margin-bottom:6px}
+  .bd-head .lbl{font-weight:700}
+  .bd-head .lbl small{color:var(--muted);font-weight:600}
+  .bd-head .pts{font-weight:800;white-space:nowrap}
+  .bd-bar{height:10px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+  .bd-fill{height:100%;border-radius:99px;background:var(--brand-btn);transition:width .7s ease}
+  .bd-fill.low{background:var(--red)}
+  .bd-fill.mid{background:#d97706}
+  .analysis-block{margin-top:20px}
+  .analysis-block ul{margin:0;padding:0;list-style:none}
+  .analysis-block li{padding:9px 0 9px 30px;position:relative;font-size:.94rem;color:var(--ink-2);border-bottom:1px dashed var(--line)}
+  .analysis-block li:last-child{border-bottom:none}
+  .analysis-block li svg{position:absolute;left:0;top:11px;width:19px;height:19px}
+  .li-good svg{color:var(--green)}
+  .li-risk svg{color:var(--red)}
+  .li-strategy svg{color:var(--brand)}
+  .reco{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:15px 17px;font-size:.95rem;color:var(--ink-2);margin-top:6px}
+  .reco b{color:var(--ink)}
+
+  .section{margin-top:26px}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .section-head h2{font-size:1.3rem;font-weight:800;margin:0;letter-spacing:-.01em}
+  .section-head p{color:var(--muted);font-size:.9rem;margin:2px 0 0}
+  .btn-clear{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);border-radius:10px;font:inherit;font-size:.85rem;font-weight:700;padding:8px 14px;cursor:pointer;min-height:40px}
+  .btn-clear:hover{border-color:var(--red);color:var(--red)}
+  .history-empty{background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--radius);padding:26px;text-align:center;color:var(--muted);font-size:.94rem}
+  .history-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+  .h-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .h-top{height:64px;background:var(--bg2);display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--yellow-line)}
+  .h-top .initial{width:38px;height:38px;border-radius:10px;background:var(--surface);border:1px solid var(--yellow-line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:var(--brand-dark)}
+  .h-score{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:800;font-size:.9rem}
+  .h-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .h-name{font-weight:800;font-size:1rem;line-height:1.3}
+  .h-meta{font-size:.8rem;color:var(--muted)}
+  .h-badge{display:inline-flex;align-items:center;gap:7px;border-radius:9px;padding:6px 11px;font-size:.85rem;font-weight:800;border:1.5px solid;align-self:flex-start}
+  .h-badge svg{width:17px;height:17px}
+  .h-nums{font-size:.83rem;color:var(--ink-2);display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}
+  .h-actions{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+  .h-actions button{flex:1;border-radius:10px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;min-height:40px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+  .h-actions .view{border-color:var(--yellow-line);color:var(--brand-dark);background:var(--brand-soft)}
+  .h-actions button:hover{filter:brightness(.98)}
+
+  .guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .guide-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .guide-item .w{font-size:1.7rem;font-weight:800;color:var(--brand-dark)}
+  .guide-item h3{margin:4px 0 6px;font-size:1rem}
+  .guide-item p{margin:0;font-size:.88rem;color:var(--muted)}
+  .verdict-table{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+  .vt-item{border-radius:16px;padding:16px 18px;border:1.5px solid;display:flex;gap:12px;align-items:flex-start;background:var(--surface)}
+  .vt-item svg{width:26px;height:26px;flex:none;margin-top:2px}
+  .vt-item b{font-size:1.02rem;display:block}
+  .vt-item span{font-size:.86rem;opacity:.85}
+  footer{margin-top:40px;text-align:center;color:var(--ink-2);font-size:.85rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="hero-badge">
+      <svg class="gem" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9l3-6Z" fill="#eab308" opacity=".35"/><path d="M6 3h12l3 6-9 12L3 9l3-6Z" stroke="#854d0e" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 9h18M9.5 3 8 9l4 12M14.5 3 16 9l-4 12" stroke="#854d0e" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      TikTok Shop Affiliate — Entri Manual
+    </span>
+    <h1>Riset Produk <em>Green Safir</em></h1>
+    <p>Cek dulu sebelum promosi — sekarang cukup <strong>ketik manual</strong>, tanpa upload foto dan tanpa screenshot. Isi nama produk, jumlah pesanan, jumlah kreator, CTR, dan masuk keranjang, lalu dapatkan skor kelayakan dan putusan jelas: produk ini laku dibuat afiliat, atau sebaiknya dilewati. Punya data iklan <strong>GMV Max</strong>? Isi juga secara manual di bagian bawah — GMV, ROI, biaya iklan, dan pesanan dari iklannya ikut dianalisa.</p>
+    <div class="hero-stats">
+      <span><b>4 data</b> utama dianalisa</span>
+      <span>Skor transparan <b>0–100</b></span>
+      <span>Putusan: <b>Gas / Coba / Pikir / Skip</b></span>
+      <span>Plus analisa <b>GMV Max</b> manual</span>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <section class="card" aria-label="Form riset produk">
+      <h2>Mulai Riset Produk</h2>
+      <p class="sub">Semua data diisi manual dengan mengetik — lihat angkanya di Pusat Afiliasi TikTok, Kalodata, FastMoss, atau tools riset lainnya, lalu salin ke sini.</p>
+
+      <div class="manual-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>
+        <span><b>Entri manual saja.</b> Versi ini tidak ada menu upload foto / screenshot lagi, jadi tidak ada gambar yang terpotong. Ketik angkanya langsung — format “2,5 rb” / “1,2 jt” juga bisa dipakai.</span>
+      </div>
+
+      <div class="step-label"><span class="step-num">1</span> Nama &amp; data produk</div>
+      <div class="field">
+        <label for="fName">Nama produk</label>
+        <input type="text" id="fName" placeholder="Contoh: Serum pencerah 20ml…" autocomplete="off" />
+        <p class="hint">Ketik nama produk persis seperti di TikTok Shop supaya gampang dikenali di riwayat.</p>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="fOrders">Jumlah pesanan terjual</label>
+          <div class="input-wrap">
+            <input type="text" id="fOrders" inputmode="decimal" placeholder="Contoh: 2500 atau 2,5 rb" autocomplete="off" />
+            <span class="unit">pesanan</span>
+          </div>
+          <p class="hint">Total pesanan produk ini yang terlihat di halaman produk / tools riset.</p>
+        </div>
+        <div class="field">
+          <label for="fCreators">Jumlah kreator promosi</label>
+          <div class="input-wrap">
+            <input type="text" id="fCreators" inputmode="decimal" placeholder="Contoh: 320" autocomplete="off" />
+            <span class="unit">kreator</span>
+          </div>
+          <p class="hint">Berapa kreator yang sudah mempromosikan produk ini.</p>
+        </div>
+        <div class="field">
+          <label for="fCtr">CTR (rasio klik produk)</label>
+          <div class="input-wrap">
+            <input type="text" id="fCtr" inputmode="decimal" placeholder="Contoh: 2,5" autocomplete="off" />
+            <span class="unit">%</span>
+          </div>
+          <p class="hint">Persentase orang yang klik produk setelah melihatnya.</p>
+        </div>
+        <div class="field">
+          <label for="fCart">Masuk keranjang</label>
+          <div class="input-wrap">
+            <input type="text" id="fCart" inputmode="decimal" placeholder="Contoh: 1800 atau 1,8 rb" autocomplete="off" />
+            <span class="unit">kali</span>
+          </div>
+          <p class="hint">Berapa kali produk dimasukkan ke keranjang.</p>
+        </div>
+      </div>
+
+      <div class="step-label"><span class="step-num">2</span> Data GMV Max <span class="opt" style="font-weight:500;color:var(--muted);font-size:.82rem">(opsional — isi manual)</span></div>
+      <p class="sub" style="margin:-4px 0 14px">Isi bagian ini hanya kalau kamu menjalankan iklan GMV Max. Ketik angkanya dari dashboard iklanmu.</p>
+      <div class="grid-2">
+        <div class="field">
+          <label for="fGmv">GMV dari iklan</label>
+          <div class="input-wrap">
+            <input type="text" id="fGmv" inputmode="decimal" placeholder="Contoh: 8400000" autocomplete="off" />
+            <span class="unit">Rp</span>
+          </div>
+          <p class="hint">Total penjualan (GMV) yang dihasilkan iklan GMV Max.</p>
+        </div>
+        <div class="field">
+          <label for="fRoi">ROI iklan</label>
+          <div class="input-wrap">
+            <input type="text" id="fRoi" inputmode="decimal" placeholder="Contoh: 2,5" autocomplete="off" />
+            <span class="unit">x</span>
+          </div>
+          <p class="hint">ROI / ROAS di dashboard GMV Max. Kalau kosong, dihitung otomatis dari GMV ÷ biaya iklan.</p>
+        </div>
+        <div class="field">
+          <label for="fCost">Biaya iklan</label>
+          <div class="input-wrap">
+            <input type="text" id="fCost" inputmode="decimal" placeholder="Contoh: 2600000" autocomplete="off" />
+            <span class="unit">Rp</span>
+          </div>
+          <p class="hint">Total biaya / pengeluaran iklan GMV Max pada periode yang sama.</p>
+        </div>
+        <div class="field">
+          <label for="fGmvOrders">Pesanan dari iklan</label>
+          <div class="input-wrap">
+            <input type="text" id="fGmvOrders" inputmode="decimal" placeholder="Contoh: 310" autocomplete="off" />
+            <span class="unit">pesanan</span>
+          </div>
+          <p class="hint">Jumlah pesanan / konversi yang dihasilkan iklan GMV Max.</p>
+        </div>
+      </div>
+
+      <div class="examples">
+        <span>Coba contoh:</span>
+        <button type="button" class="chip" id="exViral">Produk lagi viral</button>
+        <button type="button" class="chip" id="exMid">Produk lumayan</button>
+        <button type="button" class="chip" id="exSepi">Produk sepi</button>
+        <button type="button" class="chip" id="exGmv">Contoh GMV Max sehat</button>
+      </div>
+
+      <div class="form-error" id="formError" role="alert"></div>
+      <button type="button" class="btn-analyze" id="btnAnalyze">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        Analisa Produk Ini
+      </button>
+      <button type="button" class="btn-reset" id="btnReset">Bersihkan form</button>
+    </section>
+
+    <section class="card result-card" aria-label="Hasil analisa" id="resultCard">
+      <div class="empty-state" id="emptyState">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke-linecap="round"/></svg>
+        <span class="t1">Hasil analisa muncul di sini</span>
+        Isi nama produk dan 4 angkanya secara manual di form sebelah, lalu tekan Analisa. Kamu akan dapat skor 0–100, putusan promosi, plus alasan dan strategi kontennya. Kalau data GMV Max diisi, hasil iklannya ikut dianalisa di sini.
+      </div>
+
+      <div class="result-body" id="resultBody">
+        <h2 class="result-name" id="resName">Produk</h2>
+        <p class="result-meta" id="resMeta"></p>
+
+        <div class="score-row">
+          <div class="score-ring" aria-label="Skor kelayakan produk">
+            <svg viewBox="0 0 120 120">
+              <circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="11"/>
+              <circle class="fill" id="scoreFill" cx="60" cy="60" r="52" fill="none" stroke-width="11" stroke-linecap="round" stroke="#854d0e" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+            </svg>
+            <div class="score-num"><b id="scoreNum">0</b><span>dari 100</span></div>
+          </div>
+          <div class="verdict-wrap">
+            <span class="verdict-badge" id="verdictBadge"></span>
+            <p class="verdict-desc" id="verdictDesc"></p>
+          </div>
+        </div>
+
+        <div class="stop-banner" id="stopBanner">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.2 2.8h7.6l5.4 5.4v7.6l-5.4 5.4H8.2L2.8 15.8V8.2L8.2 2.8Z" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 7v5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1.4" fill="#fff"/></svg>
+          <div>
+            <b>STOP — produk ini jangan dijual / dipromosikan dulu</b>
+            <span>Datanya belum mendukung. Buang waktu dan stok konten kalau dipaksakan — cari produk lain yang angkanya lebih sehat.</span>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><b id="mOrders">–</b><span>Pesanan terjual</span></div>
+          <div class="metric"><b id="mCreators">–</b><span>Kreator promosi</span></div>
+          <div class="metric"><b id="mCtr">–</b><span>CTR produk</span></div>
+          <div class="metric"><b id="mCart">–</b><span>Masuk keranjang</span></div>
+        </div>
+
+        <div class="breakdown">
+          <h3>Rincian Skor — dari mana angkanya</h3>
+          <div id="bdRows"></div>
+        </div>
+
+        <div class="gmv-panel" id="gmvSection" style="display:none">
+          <h3>Analisa GMV Max</h3>
+          <p class="gmv-sub">Hasil iklan GMV Max dari angka yang kamu ketik — dinilai dari ROI, besar GMV, pesanan iklan, dan biaya per pesanan.</p>
+          <span class="verdict-badge" id="gmvBadge"></span>
+          <p class="verdict-desc" id="gmvDesc"></p>
+          <div class="gmv-metrics">
+            <div class="metric"><b id="gGmv">–</b><span>GMV dari iklan</span></div>
+            <div class="metric"><b id="gRoi">–</b><span>ROI iklan</span></div>
+            <div class="metric"><b id="gCost">–</b><span>Biaya iklan</span></div>
+            <div class="metric"><b id="gOrders">–</b><span>Pesanan dari iklan</span></div>
+          </div>
+          <div id="gmvBdRows"></div>
+          <ul class="gmv-notes" id="gmvNotes"></ul>
+        </div>
+
+        <div class="analysis-block">
+          <h3>Kekuatan produk ini</h3>
+          <ul id="listGood"></ul>
+        </div>
+        <div class="analysis-block">
+          <h3>Risiko yang perlu diwaspadai</h3>
+          <ul id="listRisk"></ul>
+        </div>
+        <div class="analysis-block">
+          <h3>Strategi konten kalau dipromosikan</h3>
+          <ul id="listStrategy"></ul>
+        </div>
+        <div class="analysis-block">
+          <h3>Rekomendasi akhir</h3>
+          <div class="reco" id="recoText"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="section" aria-label="Riwayat analisa">
+    <div class="section-head">
+      <div>
+        <h2>Riwayat Analisa</h2>
+        <p>Produk yang sudah kamu riset di sesi ini — bandingkan skornya sebelum memutuskan.</p>
+      </div>
+      <button type="button" class="btn-clear" id="btnClearHistory" style="display:none">Hapus semua riwayat</button>
+    </div>
+    <div class="history-empty" id="historyEmpty">Belum ada produk yang dianalisa. Hasil riset pertamamu akan tampil di sini.</div>
+    <div class="history-grid" id="historyGrid"></div>
+  </section>
+
+  <section class="section" aria-label="Cara skor dihitung">
+    <div class="section-head">
+      <div>
+        <h2>Cara Skor Dihitung</h2>
+        <p>Tidak ada angka sulap — skor 0–100 adalah gabungan 4 faktor ini:</p>
+      </div>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-item"><div class="w">30%</div><h3>Permintaan pasar</h3><p>Dari jumlah pesanan terjual. Makin banyak pesanan, makin terbukti produknya memang dicari pembeli — bukan sekadar ramai ditonton.</p></div>
+      <div class="guide-item"><div class="w">25%</div><h3>Peluang vs kreator</h3><p>Rasio pesanan dibanding jumlah kreator. Pesanan tinggi tapi kreatornya masih sedikit artinya pasar belum jenuh — peluangmu lebih besar.</p></div>
+      <div class="guide-item"><div class="w">25%</div><h3>Daya tarik (CTR)</h3><p>Persentase penonton yang klik produk. CTR tinggi berarti foto, harga, dan judul produknya menarik — kontenmu lebih gampang dapat klik.</p></div>
+      <div class="guide-item"><div class="w">20%</div><h3>Niat beli (keranjang)</h3><p>Jumlah masuk keranjang dibanding pesanan. Keranjang yang ramai menunjukkan banyak calon pembeli yang tinggal didorong sedikit lagi untuk checkout.</p></div>
+    </div>
+    <div class="verdict-table">
+      <div class="vt-item v-gas"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.7 2.3c.3-.3.8-.1.9.3.4 2.3 1.4 3.9 2.6 5.4 1.3 1.7 2.8 3.4 2.8 6a7 7 0 1 1-14 0c0-1.9.8-3.4 1.8-4.9.2-.3.7-.3.9.1.4.7.9 1.3 1.6 1.7-.2-2.3.7-5.4 3.4-7.6Z"/></svg><div><b>GAS PROMOSI — skor 75–100</b><span>Permintaan kuat dan peluang masih terbuka. Prioritaskan produk ini, buat konten sekarang.</span></div></div>
+      <div class="vt-item v-layak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><div><b>LAYAK DICOBA — skor 55–74</b><span>Dasarnya bagus. Tes dengan beberapa video dulu, naikkan kalau responnya positif.</span></div></div>
+      <div class="vt-item v-pikir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3.5 22 20H2L12 3.5Z" stroke-linejoin="round"/><path d="M12 10v4.2" stroke-linecap="round"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg><div><b>PIKIR DULU — skor 35–54</b><span>Sinyalnya campur aduk. Jangan jadikan produk utama; pantau atau tes kecil saja.</span></div></div>
+      <div class="vt-item v-skip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8.2 2.8h7.6l5.4 5.4v7.6l-5.4 5.4H8.2L2.8 15.8V8.2L8.2 2.8Z" stroke-linejoin="round"/><path d="M12 7.5V13" stroke-linecap="round"/><circle cx="12" cy="16.6" r=".5" fill="currentColor"/></svg><div><b>SKIP DULU — skor 0–34</b><span>Data lemah: permintaan kecil, CTR rendah, atau pasar sudah jenuh. Lewati, cari produk lain.</span></div></div>
+    </div>
+  </section>
+
+  <footer>Riset Produk Green Safir — alat bantu riset afiliator TikTok Shop dengan entri manual. Skor adalah panduan dari data, bukan jaminan penjualan.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { history:[], lastResult:null };
+
+  function parseCount(raw){
+    if(raw === null || raw === undefined) return NaN;
+    var s = String(raw).trim().toLowerCase().replace(/\s+/g,"");
+    if(!s) return NaN;
+    var mult = 1;
+    if(/(jt|juta)$/.test(s)){ mult = 1000000; s = s.replace(/(jt|juta)$/,""); }
+    else if(/(rb|ribu|k)$/.test(s)){ mult = 1000; s = s.replace(/(rb|ribu|k)$/,""); }
+    s = s.replace(/[^0-9.,]/g,"");
+    if(!s) return NaN;
+    if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)){ s = s.replace(/\./g,"").replace(",","."); }
+    else if(s.indexOf(",") > -1){ s = s.replace(/\./g,"").replace(",","."); }
+    else if(/^\d{1,3}(\.\d{3})+$/.test(s)){ s = s.replace(/\./g,""); }
+    var v = parseFloat(s);
+    return isNaN(v) ? NaN : v * mult;
+  }
+  function parsePercent(raw){
+    if(raw === null || raw === undefined) return NaN;
+    var s = String(raw).trim().replace("%","").replace(/\s+/g,"").replace(",",".");
+    var v = parseFloat(s);
+    return isNaN(v) ? NaN : v;
+  }
+  function fmt(n){ return Math.round(n).toLocaleString("id-ID"); }
+  function fmtCtr(n){ return (Math.round(n*100)/100).toLocaleString("id-ID",{maximumFractionDigits:2}) + "%"; }
+  function fmtRp(n){
+    if(isNaN(n)) return "–";
+    if(n >= 1000000) return "Rp " + (Math.round(n/100000)/10).toLocaleString("id-ID") + " jt";
+    return "Rp " + fmt(n);
+  }
+  function parseRp(raw){
+    if(raw === null || raw === undefined) return NaN;
+    return parseCount(String(raw).replace(/rp/gi, ""));
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function readGmvInput(){
+    var gmv = parseRp($("fGmv").value);
+    var roi = parsePercent($("fRoi").value);
+    var cost = parseRp($("fCost").value);
+    var gmvOrders = parseCount($("fGmvOrders").value);
+    if(isNaN(roi) && !isNaN(gmv) && !isNaN(cost) && cost > 0) roi = Math.round((gmv / cost) * 100) / 100;
+    var has = !isNaN(gmv) || !isNaN(roi) || !isNaN(cost) || !isNaN(gmvOrders);
+    if(!has) return null;
+    return { gmv: gmv, roi: roi, cost: cost, gmvOrders: gmvOrders };
+  }
+  function analyzeGmv(g){
+    var roiScore = 0, roiNote = "";
+    if(isNaN(g.roi)){ roiNote = "ROI belum ada datanya — isi ROI atau GMV + biaya iklan supaya bisa dihitung."; }
+    else if(g.roi >= 4){ roiScore = 40; roiNote = "ROI " + (Math.round(g.roi*100)/100).toLocaleString("id-ID") + "x — luar biasa. Setiap Rp 1 iklan menghasilkan GMV jauh di atas biaya."; }
+    else if(g.roi >= 3){ roiScore = 34; roiNote = "ROI " + (Math.round(g.roi*100)/100).toLocaleString("id-ID") + "x — sangat sehat, iklan ini menguntungkan dan layak dinaikkan budgetnya bertahap."; }
+    else if(g.roi >= 2){ roiScore = 26; roiNote = "ROI " + (Math.round(g.roi*100)/100).toLocaleString("id-ID") + "x — sehat. Masih di atas titik aman untuk afiliat GMV Max."; }
+    else if(g.roi >= 1.5){ roiScore = 18; roiNote = "ROI " + (Math.round(g.roi*100)/100).toLocaleString("id-ID") + "x — tipis. Masih jalan, tapi margin gampang habis kalau performa turun sedikit."; }
+    else if(g.roi >= 1){ roiScore = 10; roiNote = "ROI " + (Math.round(g.roi*100)/100).toLocaleString("id-ID") + "x — nyaris balik modal saja. Perlu optimasi sebelum budget ditambah."; }
+    else { roiScore = 3; roiNote = "ROI " + (Math.round(g.roi*100)/100).toLocaleString("id-ID") + "x — di bawah 1, artinya GMV yang masuk lebih kecil dari biaya iklan. Iklan sedang rugi."; }
+    var gmvScore = 0, gmvNote = "";
+    if(isNaN(g.gmv)){ gmvNote = "GMV dari iklan belum ada datanya."; }
+    else if(g.gmv >= 10000000){ gmvScore = 25; gmvNote = "GMV " + fmtRp(g.gmv) + " — volume penjualan dari iklannya sudah besar dan terbukti."; }
+    else if(g.gmv >= 5000000){ gmvScore = 21; gmvNote = "GMV " + fmtRp(g.gmv) + " — volume iklan bagus, bukan sekadar tes kecil."; }
+    else if(g.gmv >= 1000000){ gmvScore = 16; gmvNote = "GMV " + fmtRp(g.gmv) + " — mulai terbentuk, layak lanjut sambil dioptimasi."; }
+    else if(g.gmv >= 250000){ gmvScore = 10; gmvNote = "GMV " + fmtRp(g.gmv) + " — masih kecil, iklan baru tahap pengujian."; }
+    else if(g.gmv > 0){ gmvScore = 5; gmvNote = "GMV baru " + fmtRp(g.gmv) + " — hasil iklan masih sangat kecil."; }
+    else gmvNote = "GMV dari iklan masih nol — belum ada penjualan yang dihasilkan iklan.";
+    var ordScore = 0, ordNote = "";
+    if(isNaN(g.gmvOrders)){ ordNote = "Pesanan dari iklan belum ada datanya."; }
+    else if(g.gmvOrders >= 100){ ordScore = 20; ordNote = fmt(g.gmvOrders) + " pesanan dari iklan — konversinya kuat dan konsisten."; }
+    else if(g.gmvOrders >= 50){ ordScore = 16; ordNote = fmt(g.gmvOrders) + " pesanan dari iklan — konversi sehat."; }
+    else if(g.gmvOrders >= 20){ ordScore = 12; ordNote = fmt(g.gmvOrders) + " pesanan dari iklan — mulai jalan, pantau konsistensinya."; }
+    else if(g.gmvOrders >= 5){ ordScore = 7; ordNote = "Baru " + fmt(g.gmvOrders) + " pesanan dari iklan — masih tahap tes."; }
+    else if(g.gmvOrders >= 1){ ordScore = 3; ordNote = "Baru " + fmt(g.gmvOrders) + " pesanan dari iklan — belum cukup bukti konversi."; }
+    else ordNote = "Belum ada pesanan dari iklan sama sekali.";
+    var cpo = (!isNaN(g.cost) && !isNaN(g.gmvOrders) && g.gmvOrders > 0) ? g.cost / g.gmvOrders : NaN;
+    var effScore = 0, effNote = "";
+    if(isNaN(cpo)){ effNote = "Biaya per pesanan belum bisa dihitung — butuh biaya iklan dan jumlah pesanan iklan."; }
+    else if(cpo <= 5000){ effScore = 15; effNote = "Biaya per pesanan cuma " + fmtRp(cpo) + " — sangat efisien."; }
+    else if(cpo <= 10000){ effScore = 12; effNote = "Biaya per pesanan " + fmtRp(cpo) + " — efisien untuk kebanyakan produk afiliat."; }
+    else if(cpo <= 20000){ effScore = 8; effNote = "Biaya per pesanan " + fmtRp(cpo) + " — sedang. Pastikan komisi per pesananmu masih di atas angka ini."; }
+    else if(cpo <= 35000){ effScore = 4; effNote = "Biaya per pesanan " + fmtRp(cpo) + " — mulai mahal, cek lagi komisimu per pesanan."; }
+    else { effScore = 1; effNote = "Biaya per pesanan " + fmtRp(cpo) + " — mahal. Besar kemungkinan memakan habis komisi."; }
+    var total = roiScore + gmvScore + ordScore + effScore;
+    var v;
+    if(total >= 75) v = { key:"gas", label:"SCALE UP GMV MAX", cls:"v-gas", color:"#15803d", desc:"Iklan GMV Max ini sehat dan menguntungkan. Naikkan budget bertahap (10–20% per langkah) sambil pantau ROI-nya tetap di atas 2x." };
+    else if(total >= 55) v = { key:"layak", label:"TAHAN & OPTIMASI", cls:"v-layak", color:"#0e7490", desc:"Performa GMV Max cukup sehat. Pertahankan budget, optimasi video dan target ROI, lalu scale up kalau ROI stabil 2–3 hari." };
+    else if(total >= 35) v = { key:"pikir", label:"OPTIMASI DULU", cls:"v-pikir", color:"#d97706", desc:"Hasil GMV Max masih pas-pasan. Jangan tambah budget dulu — perbaiki video, harga, dan target ROI, lalu evaluasi ulang." };
+    else v = { key:"skip", label:"STOP IKLAN DULU", cls:"v-skip", color:"#dc2626", desc:"Performa GMV Max lemah atau rugi. Hentikan dulu iklannya sebelum budget habis, perbaiki produk/kontennya, baru tes ulang dengan budget kecil." };
+    var notes = [];
+    if(!isNaN(g.roi) && g.roi < 1) notes.push("ROI di bawah 1x berarti iklan rugi: GMV yang masuk lebih kecil dari biaya iklan yang keluar.");
+    if(!isNaN(cpo)) notes.push("Biaya per pesananmu " + fmtRp(cpo) + " — bandingkan dengan komisi per pesanan: kalau komisi lebih kecil dari angka ini, iklan ini rugi buatmu.");
+    if(!isNaN(g.roi) && g.roi >= 2) notes.push("ROI di atas 2x memberi ruang aman: kamu bisa menaikkan budget bertahap tanpa langsung mengorbankan keuntungan.");
+    if(isNaN(g.gmvOrders) || g.gmvOrders < 5) notes.push("Pesanan iklan masih sangat sedikit — data belum cukup untuk keputusan besar; jalankan tes terukur dulu.");
+    if(notes.length === 0) notes.push("Tidak ada peringatan khusus dari data GMV Max ini — fokus ke konsistensi video dan pantau ROI harian.");
+    return { input:g, total:total, verdict:v, cpo:cpo, notes:notes,
+      breakdown:[
+        { label:"ROI iklan", weight:"bobot 40%", score:roiScore, max:40, note:roiNote },
+        { label:"Volume GMV", weight:"bobot 25%", score:gmvScore, max:25, note:gmvNote },
+        { label:"Pesanan dari iklan", weight:"bobot 20%", score:ordScore, max:20, note:ordNote },
+        { label:"Efisiensi biaya", weight:"bobot 15%", score:effScore, max:15, note:effNote }
+      ] };
+  }
+
+  function scoreDemand(orders){
+    var pts = [[10000,30],[5000,27],[2500,24],[1000,21],[500,17],[250,13],[100,9],[50,6],[10,3],[1,1],[0,0]];
+    for(var i=0;i<pts.length;i++){ if(orders >= pts[i][0]) return pts[i][1]; }
+    return 0;
+  }
+  function demandNote(orders){
+    if(orders >= 5000) return "Pesanan " + fmt(orders) + " — permintaan pasarnya sudah terbukti kuat, produk ini memang dicari pembeli.";
+    if(orders >= 1000) return "Pesanan " + fmt(orders) + " — permintaan sehat dan konsisten, bukan produk musiman sesaat.";
+    if(orders >= 250) return "Pesanan " + fmt(orders) + " — permintaan mulai terbentuk, tapi belum bisa dibilang ramai.";
+    if(orders >= 50) return "Pesanan baru " + fmt(orders) + " — permintaan masih kecil, produk belum terbukti di pasar.";
+    return "Pesanan cuma " + fmt(orders) + " — hampir tidak ada bukti permintaan. Sangat berisiko dipromosikan.";
+  }
+  function scoreCompetition(orders, creators){
+    if(creators <= 0) return orders > 0 ? 25 : 5;
+    var ratio = orders / creators;
+    if(ratio >= 50) return 25;
+    if(ratio >= 25) return 22;
+    if(ratio >= 10) return 19;
+    if(ratio >= 5) return 15;
+    if(ratio >= 2) return 11;
+    if(ratio >= 1) return 7;
+    if(ratio >= 0.5) return 4;
+    return 2;
+  }
+  function competitionNote(orders, creators){
+    if(creators <= 0) return "Belum ada kreator yang mempromosikan — pasar masih kosong, kamu bisa jadi yang pertama.";
+    var ratio = orders / creators;
+    if(ratio >= 25) return "Rasio " + fmt(ratio) + " pesanan per kreator — pasar jauh dari jenuh, ruang buat kreator baru masih lebar.";
+    if(ratio >= 10) return "Rasio " + fmt(ratio) + " pesanan per kreator — persaingan masih longgar, peluang dapat penjualan masih besar.";
+    if(ratio >= 5) return "Rasio " + fmt(ratio) + " pesanan per kreator — persaingan sedang, butuh konten yang beda biar menonjol.";
+    if(ratio >= 2) return "Rasio cuma " + fmt(ratio) + " pesanan per kreator — kreator sudah ramai dibanding penjualannya, mulai jenuh.";
+    return "Rasio cuma " + (Math.round(ratio*10)/10).toLocaleString("id-ID") + " pesanan per kreator — pasar sudah sangat jenuh, kreator berebut penjualan yang sedikit.";
+  }
+  function scoreCtr(ctr){
+    if(ctr >= 5) return 25;
+    if(ctr >= 3.5) return 22;
+    if(ctr >= 2.5) return 19;
+    if(ctr >= 2) return 16;
+    if(ctr >= 1.5) return 13;
+    if(ctr >= 1) return 9;
+    if(ctr >= 0.5) return 5;
+    return 2;
+  }
+  function ctrNote(ctr){
+    if(ctr >= 3.5) return "CTR " + fmtCtr(ctr) + " — sangat menarik. Foto, harga, dan judul produknya bikin orang pengin klik.";
+    if(ctr >= 2) return "CTR " + fmtCtr(ctr) + " — di atas rata-rata. Produk ini gampang dapat klik dari penonton video.";
+    if(ctr >= 1) return "CTR " + fmtCtr(ctr) + " — standar. Masih bisa jalan, tapi thumbnail dan hook videomu harus kuat.";
+    return "CTR cuma " + fmtCtr(ctr) + " — daya tarik produk lemah. Penonton melihat tapi tidak tertarik klik.";
+  }
+  function scoreCart(cart, orders){
+    if(cart <= 0) return 0;
+    var ratio = orders > 0 ? cart / orders : 2;
+    if(ratio >= 2) return 20;
+    if(ratio >= 1.2) return 17;
+    if(ratio >= 0.8) return 14;
+    if(ratio >= 0.5) return 11;
+    if(ratio >= 0.3) return 8;
+    if(ratio >= 0.15) return 5;
+    return 2;
+  }
+  function cartNote(cart, orders){
+    if(cart <= 0) return "Tidak ada data masuk keranjang — belum terlihat niat beli dari penonton.";
+    var ratio = orders > 0 ? cart / orders : 2;
+    if(ratio >= 1.2) return fmt(cart) + " kali masuk keranjang — niat belinya tinggi, banyak calon pembeli menunggu didorong checkout.";
+    if(ratio >= 0.5) return fmt(cart) + " kali masuk keranjang — niat beli cukup bagus dibanding jumlah pesanannya.";
+    if(ratio >= 0.2) return fmt(cart) + " kali masuk keranjang — niat beli masih tipis, banyak yang cuma lihat-lihat.";
+    return "Cuma " + fmt(cart) + " kali masuk keranjang — penonton tidak sampai tahap mempertimbangkan beli.";
+  }
+  function verdictFor(total){
+    if(total >= 75) return { key:"gas", label:"GAS PROMOSI", cls:"v-gas", color:"#15803d", desc:"Produk ini laku dan peluangnya masih terbuka. Jadikan prioritas — buat konten sekarang selagi momentumnya ada." };
+    if(total >= 55) return { key:"layak", label:"LAYAK DICOBA", cls:"v-layak", color:"#0e7490", desc:"Dasarnya bagus dan layak dites. Mulai dengan beberapa video, lalu naikkan porsi kalau responnya positif." };
+    if(total >= 35) return { key:"pikir", label:"PIKIR DULU", cls:"v-pikir", color:"#d97706", desc:"Sinyalnya campur aduk — ada yang bagus, ada yang lemah. Jangan jadikan produk utama; tes kecil saja atau pantau dulu." };
+    return { key:"skip", label:"SKIP DULU", cls:"v-skip", color:"#dc2626", desc:"Datanya lemah untuk afiliat saat ini. Mempromosikannya kemungkinan besar buang waktu dan tenaga." };
+  }
+  var ICONS = {
+    gas:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.7 2.3c.3-.3.8-.1.9.3.4 2.3 1.4 3.9 2.6 5.4 1.3 1.7 2.8 3.4 2.8 6a7 7 0 1 1-14 0c0-1.9.8-3.4 1.8-4.9.2-.3.7-.3.9.1.4.7.9 1.3 1.6 1.7-.2-2.3.7-5.4 3.4-7.6Z"/></svg>',
+    layak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>',
+    pikir:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3.5 22 20H2L12 3.5Z" stroke-linejoin="round"/><path d="M12 10v4.2" stroke-linecap="round"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg>',
+    skip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8.2 2.8h7.6l5.4 5.4v7.6l-5.4 5.4H8.2L2.8 15.8V8.2L8.2 2.8Z" stroke-linejoin="round"/><path d="M12 7.5V13" stroke-linecap="round"/><circle cx="12" cy="16.6" r=".5" fill="currentColor"/></svg>',
+    good:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>',
+    risk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3.5 22 20H2L12 3.5Z" stroke-linejoin="round"/><path d="M12 10v4.2" stroke-linecap="round"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg>',
+    strategy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>'
+  };
+
+  function analyzeData(name, orders, creators, ctr, cart, gmvInput){
+    var dScore = scoreDemand(orders);
+    var cScore = scoreCompetition(orders, creators);
+    var tScore = scoreCtr(ctr);
+    var kScore = scoreCart(cart, orders);
+    var total = dScore + cScore + tScore + kScore;
+    var verdict = verdictFor(total);
+    var ratio = creators > 0 ? orders / creators : Infinity;
+    var cartRatio = orders > 0 ? cart / orders : (cart > 0 ? 2 : 0);
+    var good = [], risk = [];
+    if(orders >= 1000) good.push("Permintaan terbukti: sudah " + fmt(orders) + " pesanan terjual — produk ini memang dicari, bukan sekadar viral sesaat.");
+    if(ratio >= 10) good.push("Persaingan kreator masih longgar: rasio " + fmt(ratio) + " pesanan per kreator, jadi peluangmu dapat penjualan masih besar.");
+    if(ctr >= 2) good.push("CTR " + fmtCtr(ctr) + " menunjukkan foto, judul, dan harga produk menarik — penonton gampang tergoda untuk klik.");
+    if(cartRatio >= 0.8) good.push("Niat beli tinggi: " + fmt(cart) + " kali masuk keranjang, artinya banyak calon pembeli yang siap didorong checkout.");
+    if(good.length === 0) good.push("Belum ada sinyal kekuatan yang menonjol dari 4 data ini — semua faktor berada di zona lemah atau pas-pasan.");
+    if(orders < 250) risk.push("Pesanan masih sedikit (" + fmt(orders) + ") — belum ada bukti kuat produk ini laku di pasar.");
+    if(creators > 0 && ratio < 2) risk.push("Pasar jenuh: " + fmt(creators) + " kreator berebut " + fmt(orders) + " pesanan. Kreator baru akan sulit kebagian penjualan.");
+    if(ctr < 1) risk.push("CTR cuma " + fmtCtr(ctr) + " — produk kurang menarik untuk diklik; videomu bisa ramai tapi penjualan tetap seret.");
+    if(cart > 0 && cartRatio < 0.2) risk.push("Masuk keranjang sangat sedikit dibanding pesanan — ketertarikan pembeli berhenti di tahap lihat-lihat.");
+    if(cart <= 0) risk.push("Tidak ada data masuk keranjang — niat beli penonton belum terlihat sama sekali.");
+    if(orders >= 1000 && ctr < 1.5) risk.push("Penjualan tinggi tapi CTR rendah — penjualan kemungkinan digerakkan brand/iklan besar, bukan kreator afiliat.");
+    if(risk.length === 0) risk.push("Tidak ada risiko besar dari datanya. Risiko utama tinggal eksekusi: kualitas video dan konsistensi upload-mu.");
+    var strategy = [];
+    if(verdict.key === "skip"){
+      strategy.push("Jangan habiskan slot konten untuk produk ini. Simpan energimu untuk produk dengan skor di atas 55.");
+      strategy.push("Kalau tetap penasaran, cukup pantau 1–2 minggu: cek lagi apakah pesanan dan CTR-nya naik signifikan.");
+      strategy.push("Cari produk sejenis dari seller lain — kategori yang sama dengan angka pesanan dan CTR yang lebih sehat.");
+    } else {
+      strategy.push("Buat 3 angle video berbeda: demo pemakaian langsung, before–after / perbandingan, dan testimoni atau unboxing jujur.");
+      if(ctr < 2) strategy.push("CTR belum tinggi, jadi hook 3 detik pertama harus paling kuat: tampilkan hasil/manfaat produk di frame pertama, baru jelaskan.");
+      else strategy.push("Manfaatkan CTR yang bagus: pakai thumbnail dan adegan pembuka yang mirip dengan foto produk yang terbukti menarik klik.");
+      if(cartRatio >= 0.5) strategy.push("Banyak yang sudah masuk keranjang — buat video/live pengingat dengan urgensi (stok, voucher, gratis ongkir) untuk mendorong checkout.");
+      strategy.push("Sebutkan bukti sosial di video: “sudah " + fmt(orders) + " pesanan” — angka nyata menaikkan kepercayaan penonton.");
+      if(ratio < 5 && creators > 0) strategy.push("Kreator sudah ramai — hindari meniru video kreator lain persis; cari angle niche (pemula, budget, pemakaian spesifik) yang belum digarap.");
+      strategy.push("Upload konsisten 1–2 video per hari selama 3 hari pertama, lalu gandakan angle yang paling banyak menghasilkan klik ke keranjang kuning.");
+    }
+    var reco;
+    if(verdict.key === "gas") reco = "<b>Promosikan sekarang.</b> Dengan skor " + total + "/100, produk ini termasuk peluang terbaik: permintaannya nyata dan ruang kreatornya masih ada. Jadikan produk utama minggu ini dan amankan momentum sebelum kreator lain makin ramai.";
+    else if(verdict.key === "layak") reco = "<b>Layak dites serius.</b> Skor " + total + "/100 menunjukkan fondasi yang sehat. Buat 3–5 video tes; kalau ada yang tembus klik dan keranjang, naikkan jadi produk rutin.";
+    else if(verdict.key === "pikir") reco = "<b>Tahan dulu sebagai produk utama.</b> Skor " + total + "/100 artinya ada faktor lemah yang bisa bikin kontenmu sia-sia. Boleh dites 1–2 video kalau kamu suka produknya, tapi prioritaskan produk dengan skor lebih tinggi.";
+    else reco = "<b>Jangan dipromosikan dulu.</b> Skor " + total + "/100 terlalu rendah — datanya tidak mendukung produk ini akan laku lewat afiliat. Lewati dan cari produk lain; waktu dan slot kontenmu lebih berharga.";
+    return {
+      name:name, orders:orders, creators:creators, ctr:ctr, cart:cart,
+      total:total, verdict:verdict, reco:reco, good:good, risk:risk, strategy:strategy,
+      breakdown:[
+        { label:"Permintaan pasar", weight:"bobot 30%", score:dScore, max:30, note:demandNote(orders) },
+        { label:"Peluang vs kreator", weight:"bobot 25%", score:cScore, max:25, note:competitionNote(orders, creators) },
+        { label:"Daya tarik (CTR)", weight:"bobot 25%", score:tScore, max:25, note:ctrNote(ctr) },
+        { label:"Niat beli (keranjang)", weight:"bobot 20%", score:kScore, max:20, note:cartNote(cart, orders) }
+      ],
+      gmvAnalysis: gmvInput ? analyzeGmv(gmvInput) : null,
+      time: new Date()
+    };
+  }
+
+  function renderResult(r){
+    state.lastResult = r;
+    $("emptyState").style.display = "none";
+    $("resultBody").classList.add("show");
+    $("resName").textContent = r.name || "Produk tanpa nama";
+    $("resMeta").textContent = "Dianalisa " + r.time.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}) + " pukul " + r.time.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}) + " • Skor gabungan 4 faktor • Entri manual";
+    var CIRC = 326.7;
+    var fill = $("scoreFill");
+    fill.setAttribute("stroke", r.verdict.color);
+    fill.style.strokeDashoffset = CIRC;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ fill.style.strokeDashoffset = String(CIRC * (1 - r.total/100)); }); });
+    $("scoreNum").textContent = r.total;
+    $("scoreNum").style.color = r.verdict.color;
+    var badge = $("verdictBadge");
+    badge.className = "verdict-badge " + r.verdict.cls;
+    badge.innerHTML = ICONS[r.verdict.key] + "<span>" + r.verdict.label + "</span>";
+    $("verdictDesc").textContent = r.verdict.desc;
+    $("stopBanner").classList.toggle("show", r.verdict.key === "skip");
+    $("mOrders").textContent = fmt(r.orders);
+    $("mCreators").textContent = fmt(r.creators);
+    $("mCtr").textContent = fmtCtr(r.ctr);
+    $("mCart").textContent = fmt(r.cart);
+    var bd = "";
+    r.breakdown.forEach(function(b){
+      var pct = Math.round(b.score / b.max * 100);
+      var cls = pct >= 60 ? "" : (pct >= 35 ? "mid" : "low");
+      bd += '<div class="bd-row"><div class="bd-head"><span class="lbl">' + b.label + ' <small>· ' + b.weight + '</small></span><span class="pts">' + b.score + ' / ' + b.max + '</span></div><div class="bd-bar"><div class="bd-fill ' + cls + '" style="width:' + pct + '%"></div></div><p class="bd-note">' + b.note + '</p></div>';
+    });
+    $("bdRows").innerHTML = bd;
+    var ga = r.gmvAnalysis;
+    $("gmvSection").style.display = ga ? "block" : "none";
+    if(ga){
+      var gBadge = $("gmvBadge");
+      gBadge.className = "verdict-badge " + ga.verdict.cls;
+      gBadge.innerHTML = ICONS[ga.verdict.key] + "<span>" + ga.verdict.label + " · " + ga.total + "/100</span>";
+      $("gmvDesc").textContent = ga.verdict.desc;
+      $("gGmv").textContent = isNaN(ga.input.gmv) ? "–" : fmtRp(ga.input.gmv);
+      $("gRoi").textContent = isNaN(ga.input.roi) ? "–" : (Math.round(ga.input.roi*100)/100).toLocaleString("id-ID") + "x";
+      $("gCost").textContent = isNaN(ga.input.cost) ? "–" : fmtRp(ga.input.cost);
+      $("gOrders").textContent = isNaN(ga.input.gmvOrders) ? "–" : fmt(ga.input.gmvOrders);
+      var gbd = "";
+      ga.breakdown.forEach(function(b){
+        var pct = Math.round(b.score / b.max * 100);
+        var cls = pct >= 60 ? "" : (pct >= 35 ? "mid" : "low");
+        gbd += '<div class="bd-row"><div class="bd-head"><span class="lbl">' + b.label + ' <small>· ' + b.weight + '</small></span><span class="pts">' + b.score + ' / ' + b.max + '</span></div><div class="bd-bar"><div class="bd-fill ' + cls + '" style="width:' + pct + '%"></div></div><p class="bd-note">' + b.note + '</p></div>';
+      });
+      $("gmvBdRows").innerHTML = gbd;
+      $("gmvNotes").innerHTML = ga.notes.map(function(t){ return '<li>' + ICONS.strategy + esc(t) + '</li>'; }).join("");
+    }
+    function fillList(id, items, icon, cls){
+      $(id).innerHTML = items.map(function(t){ return '<li class="' + cls + '">' + ICONS[icon] + esc(t) + '</li>'; }).join("");
+    }
+    fillList("listGood", r.good, "good", "li-good");
+    fillList("listRisk", r.risk, "risk", "li-risk");
+    fillList("listStrategy", r.strategy, "strategy", "li-strategy");
+    $("recoText").innerHTML = r.reco;
+  }
+
+  function renderHistory(){
+    var grid = $("historyGrid"), empty = $("historyEmpty");
+    $("btnClearHistory").style.display = state.history.length ? "inline-block" : "none";
+    empty.style.display = state.history.length ? "none" : "block";
+    grid.innerHTML = state.history.map(function(r, i){
+      return '<article class="h-card"><div class="h-top"><span class="initial">' + esc((r.name || "P").charAt(0).toUpperCase()) + '</span><span class="h-score" style="color:' + r.verdict.color + '">' + r.total + '/100</span></div>' +
+        '<div class="h-body"><div class="h-name">' + esc(r.name || "Produk tanpa nama") + '</div>' +
+        '<span class="h-badge ' + r.verdict.cls + '">' + ICONS[r.verdict.key] + r.verdict.label + '</span>' +
+        '<div class="h-nums"><span>Pesanan: <b>' + fmt(r.orders) + '</b></span><span>Kreator: <b>' + fmt(r.creators) + '</b></span><span>CTR: <b>' + fmtCtr(r.ctr) + '</b></span><span>Keranjang: <b>' + fmt(r.cart) + '</b></span>' +
+        (r.gmvAnalysis ? '<span>GMV Max: <b>' + (isNaN(r.gmvAnalysis.input.gmv) ? "–" : fmtRp(r.gmvAnalysis.input.gmv)) + '</b></span><span>ROI GMV: <b>' + (isNaN(r.gmvAnalysis.input.roi) ? "–" : (Math.round(r.gmvAnalysis.input.roi*100)/100).toLocaleString("id-ID") + "x") + '</b></span>' : '') +
+        '</div>' +
+        (r.gmvAnalysis ? '<span class="h-badge ' + r.gmvAnalysis.verdict.cls + '">' + ICONS[r.gmvAnalysis.verdict.key] + r.gmvAnalysis.verdict.label + ' · ' + r.gmvAnalysis.total + '/100</span>' : '') +
+        '<div class="h-meta">' + r.time.toLocaleDateString("id-ID",{day:"numeric",month:"short"}) + ' • ' + r.time.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}) + '</div>' +
+        '<div class="h-actions"><button type="button" class="view" data-view="' + i + '">Lihat Analisa</button><button type="button" data-del="' + i + '">Hapus</button></div></div></article>';
+    }).join("");
+    grid.querySelectorAll("[data-view]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        renderResult(state.history[Number(btn.getAttribute("data-view"))]);
+        $("resultCard").scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    });
+    grid.querySelectorAll("[data-del]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        state.history.splice(Number(btn.getAttribute("data-del")), 1);
+        renderHistory();
+      });
+    });
+  }
+  $("btnClearHistory").addEventListener("click", function(){ state.history = []; renderHistory(); });
+
+  function showError(msg){ var e = $("formError"); e.textContent = msg; e.classList.add("show"); }
+  function hideError(){ $("formError").classList.remove("show"); }
+
+  function runAnalyze(){
+    hideError();
+    var orders = parseCount($("fOrders").value);
+    var creators = parseCount($("fCreators").value);
+    var ctr = parsePercent($("fCtr").value);
+    var cart = parseCount($("fCart").value);
+    var missing = [];
+    if(isNaN(orders)) missing.push("jumlah pesanan");
+    if(isNaN(creators)) missing.push("jumlah kreator");
+    if(isNaN(ctr)) missing.push("CTR");
+    if(isNaN(cart)) missing.push("jumlah masuk keranjang");
+    if(missing.length){ showError("Data belum lengkap: isi dulu " + missing.join(", ") + " secara manual, lalu tekan Analisa lagi."); return; }
+    if(ctr > 100){ showError("CTR tidak mungkin lebih dari 100%. Cek lagi angkanya ya."); return; }
+    var r = analyzeData($("fName").value.trim(), orders, creators, ctr, cart, readGmvInput());
+    renderResult(r);
+    state.history.unshift(r);
+    renderHistory();
+    $("resultCard").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  $("btnAnalyze").addEventListener("click", runAnalyze);
+
+  function setExample(name, orders, creators, ctr, cart){
+    $("fName").value = name;
+    $("fOrders").value = orders;
+    $("fCreators").value = creators;
+    $("fCtr").value = ctr;
+    $("fCart").value = cart;
+    hideError();
+  }
+  $("exViral").addEventListener("click", function(){ setExample("Contoh: Produk lagi viral", "12,5 rb", "420", "3,8", "9,2 rb"); });
+  $("exMid").addEventListener("click", function(){ setExample("Contoh: Produk lumayan", "850", "180", "1,6", "420"); });
+  $("exSepi").addEventListener("click", function(){ setExample("Contoh: Produk sepi", "45", "900", "0,4", "12"); });
+  $("exGmv").addEventListener("click", function(){
+    if(!$("fOrders").value) setExample("Contoh: Produk lagi viral + GMV Max", "12,5 rb", "420", "3,8", "9,2 rb");
+    $("fGmv").value = "8,4 jt";
+    $("fRoi").value = "3,2";
+    $("fCost").value = "2,6 jt";
+    $("fGmvOrders").value = "310";
+    hideError();
+  });
+
+  $("btnReset").addEventListener("click", function(){
+    ["fName","fOrders","fCreators","fCtr","fCart","fGmv","fRoi","fCost","fGmvOrders"].forEach(function(id){ $(id).value = ""; });
+    hideError();
+  });
+})();
+</script>
+</body>
+</html>
